@@ -1,0 +1,13 @@
+trigger: none
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+- bash: |
+    set -euo pipefail
+    test -s README.md
+    echo "Pomora: repositorio de GitHub descargado correctamente"
+  displayName: Verificar repositorio de Pomora
