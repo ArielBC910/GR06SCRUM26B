@@ -10,8 +10,13 @@ pool:
 
 steps:
 - checkout: self
-- bash: |
-    set -euo pipefail
-    test -s README.md
-    echo "Pomora: repositorio de GitHub descargado correctamente"
-  displayName: Verificar repositorio de Pomora
+- task: Maven@4
+  displayName: Compilar y verificar Pomora
+  inputs:
+    mavenPomFile: pom.xml
+    goals: verify
+    options: --batch-mode
+    javaHomeOption: JDKVersion
+    jdkVersionOption: '1.17'
+    publishJUnitResults: true
+    testResultsFiles: '**/surefire-reports/TEST-*.xml'
