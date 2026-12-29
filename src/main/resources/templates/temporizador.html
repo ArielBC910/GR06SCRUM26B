@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>25:00 · Concentración — Pomora</title>
+    <link rel="stylesheet" th:href="@{/css/temporizador.css}">
+    <script defer th:src="@{/js/navegacion.js}"></script>
+    <script defer th:src="@{/js/temporizador.js}"></script>
+</head>
+<body>
+<div id="veil"></div>
+<aside id="side">
+    <button id="shut" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <img th:src="@{/img/logo-pomora.png}" alt="Pomora">
+    <nav aria-label="Secciones">
+        <button id="navTemporizador" aria-current="page" title="Temporizador" aria-label="Temporizador">
+            <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 5v2M19 7l2-2M12 11v4l3 1M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg>
+            <span>Temporizador</span>
+        </button>
+    </nav>
+</aside>
+<header>
+    <button class="icon" id="railToggle" aria-controls="side" aria-expanded="true" aria-label="Contraer barra lateral" title="Contraer barra lateral">
+        <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18M17 9l-3 3 3 3"/></svg>
+    </button>
+    <button class="icon" id="openNav" aria-expanded="false" aria-controls="side" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    </button>
+    <img th:src="@{/img/logo-pomora.png}" alt="Pomora">
+    <strong>Temporizador</strong>
+</header>
+<div id="sky" aria-hidden="true"></div>
+<main id="temporizador" aria-label="Estudio individual"
+      data-estado-en-curso="En curso"
+      data-estado-completado="Completado"
+      data-mensaje-bloque-en-curso="Ya tienes una sesión de estudio en curso."
+      data-mensaje-sin-conexion="No se pudo conectar con Pomora. Intenta de nuevo.">
+    <div class="individual">Estudio individual</div>
+    <div class="dial">
+        <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <defs><linearGradient id="ink" x2="1" y2=".65"><stop stop-color="var(--ring)"/><stop offset="1" stop-color="var(--a)"/></linearGradient></defs>
+            <circle cx="200" cy="200" r="187" stroke="var(--tint)" stroke-width="9"/>
+            <circle id="progress" cx="200" cy="200" r="187" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" transform="rotate(-90 200 200)" stroke="url(#ink)" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="200" cy="200" r="168" stroke="var(--a)" opacity=".4" stroke-width="6" pathLength="360" stroke-dasharray=".9 5.1"/>
+        </svg>
+        <h1 id="phaseName">Concentración</h1>
+        <div id="clock" role="timer">25:00</div>
+        <div id="status" role="status">Listo para comenzar</div>
+    </div>
+    <div class="controls">
+        <button id="start" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M5 4v16l14-8Z"/></svg>
+            Iniciar temporizador
+        </button>
+    </div>
+    <div hidden id="notice" role="alert"></div>
+</main>
+</body>
+</html>
