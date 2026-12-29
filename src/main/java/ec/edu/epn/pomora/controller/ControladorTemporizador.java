@@ -1,15 +1,13 @@
 package ec.edu.epn.pomora.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class HomeController {
+public class ControladorTemporizador {
 
     @GetMapping("/")
-    public String showHome(Model model) {
-        model.addAttribute("appName", "Pomora");
-        return "home";
+    public String mostrarTemporizador() {
+        return "temporizador";
     }
 }
