@@ -1,4 +1,4 @@
-package ec.edu.epn.pomora.controller;
+package ec.edu.epn.pomora.controlador;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -14,16 +14,16 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest
-class ControladorTemporizadorTest {
+class ControladorInicioTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @Test
-    void given_estudiante_sin_bloque_when_abre_pomora_then_muestra_vista_temporizador() throws Exception {
+    void given_estudiante_sin_bloque_when_abre_pomora_then_muestra_vista_inicio() throws Exception {
         mockMvc.perform(get("/"))
             .andExpect(status().isOk())
-            .andExpect(view().name("temporizador"));
+            .andExpect(view().name("inicio"));
     }
 
     @Test

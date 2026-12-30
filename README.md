@@ -19,7 +19,7 @@ Azure Pipelines ejecuta la verificación de Maven en los pull requests dirigidos
 | Parte | Ubicación | Responsabilidad |
 |---|---|---|
 | Vista | `src/main/resources/templates/` | Plantillas Thymeleaf que muestran los datos del controlador. |
-| Controlador | `ec.edu.epn.pomora.controller` | Atiende peticiones HTTP y elige la vista. `HomeController` atiende `GET /`. |
+| Controlador | `ec.edu.epn.pomora.controlador` | Atiende peticiones HTTP y elige la vista. `ControladorInicio` atiende `GET /`. |
 | Modelo | `ec.edu.epn.pomora.model` | Ubicación prevista para las entidades y los datos del dominio cuando se implementen las sesiones. |
 
 Al incorporar el temporizador, las reglas de negocio irán en `service` y el acceso a datos en `repository`, bajo el mismo paquete base. Los controladores delegarán en servicios.
