@@ -1,0 +1,37 @@
+# Todo archivo que Git reconozca como texto usa LF, en el repositorio y en la carpeta de trabajo.
+* text=auto eol=lf
+
+# Código, configuración, documentación y recursos de texto del proyecto.
+*.java        text eol=lf
+*.html        text eol=lf
+*.css         text eol=lf
+*.js          text eol=lf
+*.properties  text eol=lf
+*.xml         text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+*.json        text eol=lf
+*.sql         text eol=lf
+*.md          text eol=lf
+*.txt         text eol=lf
+*.svg         text eol=lf
+*.sh          text eol=lf
+
+# Los scripts de Windows necesitan CRLF.
+*.bat         text eol=crlf
+*.cmd         text eol=crlf
+
+# Binarios: Git no debe convertirlos.
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.ico         binary
+*.webp        binary
+*.woff        binary
+*.woff2       binary
+*.ttf         binary
+*.otf         binary
+*.pdf         binary
+*.docx        binary
+*.jar         binary

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:pomora-test")
+@SpringBootTest
 class PomoraApplicationTest {
 
     @Autowired
@@ -17,6 +17,6 @@ class PomoraApplicationTest {
     void opensDatabaseConnectionThroughJpa() {
         Object result = entityManager.createNativeQuery("SELECT 1").getSingleResult();
 
-        assertThat(result).isEqualTo(1);
+        assertThat(((Number) result).intValue()).isEqualTo(1);
     }
 }
