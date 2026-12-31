@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -65,12 +66,9 @@ public class ControladorSesion {
     /** Reutiliza el UUID de la cookie. Si falta o no es válido, genera otro y lo guarda en ella. */
     private static UUID obtenerIdentificadorNavegador(HttpServletRequest solicitud, HttpServletResponse respuesta) {
         Cookie cookie = WebUtils.getCookie(solicitud, COOKIE_NAVEGADOR);
-        if (cookie != null) {
-            try {
-                return UUID.fromString(cookie.getValue());
-            } catch (IllegalArgumentException valorInvalido) {
-                // Se reemplaza a continuación.
-            }
+        Optional<UUID> identificadorGuardado = IdentificadorNavegador.leer(cookie == null ? null : cookie.getValue());
+        if (identificadorGuardado.isPresent()) {
+            return identificadorGuardado.get();
         }
         UUID identificadorNavegador = UUID.randomUUID();
         respuesta.addHeader(HttpHeaders.SET_COOKIE,

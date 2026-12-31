@@ -2,12 +2,12 @@
     'use strict';
 
     const API_BLOQUES = '/api/bloques';
-    const DURACION_PREDETERMINADA = 1500;
     const INTERVALO_PANTALLA_MS = 250;
     const INTERVALO_SINCRONIZACION_MS = 30000;
     const CLAVE_BLOQUE_DE_PESTANA = 'pomora.bloqueIniciadoEnPestana';
 
     const pantalla = document.getElementById('temporizador');
+    const DURACION_INICIAL_SEGUNDOS = Number(pantalla.dataset.duracionInicialSegundos);
     const textos = {
         listo: document.getElementById('status').textContent,
         enCurso: pantalla.dataset.estadoEnCurso,
@@ -36,7 +36,7 @@
 
     function segundosRestantes() {
         if (!bloque) {
-            return DURACION_PREDETERMINADA;
+            return DURACION_INICIAL_SEGUNDOS;
         }
         if (!estaEnCurso()) {
             return 0;
@@ -73,7 +73,7 @@
         ui.estado.textContent = textoDeEstado();
         document.title = reloj + ' · ' + textos.tipo + ' — Pomora';
 
-        const duracion = bloque ? bloque.duracionSegundos : DURACION_PREDETERMINADA;
+        const duracion = bloque ? bloque.duracionSegundos : DURACION_INICIAL_SEGUNDOS;
         const avance = 100 * (1 - segundos / duracion);
         const avanceActual = Number(ui.progreso.getAttribute('stroke-dashoffset'));
         ui.progreso.style.transitionDuration = estaEnCurso() && Math.abs(avanceActual - avance) < 1 ? '.95s' : '0s';
@@ -100,6 +100,19 @@
             mostrarAviso(null);
         }
         render();
+    }
+
+    function leerBloqueInicial() {
+        const datos = pantalla.dataset;
+        if (!datos.estado) {
+            return null;
+        }
+        return {
+            id: Number(datos.id),
+            estado: datos.estado,
+            duracionSegundos: Number(datos.duracionSegundos),
+            segundosRestantes: Number(datos.segundosRestantes)
+        };
     }
 
     async function consultarBloqueActual() {
@@ -164,6 +177,7 @@
         }
     });
 
+    aplicarBloque(leerBloqueInicial());
     sincronizar();
     setInterval(actualizarPantalla, INTERVALO_PANTALLA_MS);
     setInterval(sincronizar, INTERVALO_SINCRONIZACION_MS);

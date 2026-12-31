@@ -34,10 +34,15 @@
 </header>
 <div id="sky" aria-hidden="true"></div>
 <main id="temporizador" aria-label="Estudio individual"
+      th:with="segundos=${temporizador == null ? duracionInicialSegundos : temporizador.segundosRestantes()}"
+      th:data-duracion-inicial-segundos="${duracionInicialSegundos}"
       data-estado-en-curso="En curso"
       data-estado-completado="Completado"
       data-mensaje-bloque-en-curso="Ya tienes una sesión de estudio en curso."
-      data-mensaje-sin-conexion="No se pudo conectar con Pomora. Intenta de nuevo.">
+      data-mensaje-sin-conexion="No se pudo conectar con Pomora. Intenta de nuevo."
+      th:attr="data-id=${temporizador?.id()}, data-estado=${temporizador?.estado()},
+               data-duracion-segundos=${temporizador?.duracionSegundos()},
+               data-segundos-restantes=${temporizador?.segundosRestantes()}">
     <div class="individual">Estudio individual</div>
     <div class="dial">
         <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
@@ -47,8 +52,11 @@
             <circle cx="200" cy="200" r="168" stroke="var(--a)" opacity=".4" stroke-width="6" pathLength="360" stroke-dasharray=".9 5.1"/>
         </svg>
         <h1 id="phaseName">Concentración</h1>
-        <div id="clock" role="timer">25:00</div>
-        <div id="status" role="status">Listo para comenzar</div>
+        <div id="clock" role="timer"
+             th:text="${#numbers.formatInteger(segundos / 60, 2)} + ':' + ${#numbers.formatInteger(segundos % 60, 2)}">25:00</div>
+        <div id="status" role="status"
+             th:text="${temporizador == null} ? 'Listo para comenzar'
+             : (${temporizador.estado().name() == 'COMPLETADO'} ? 'Completado' : 'En curso')">Listo para comenzar</div>
     </div>
     <div class="controls">
         <button id="start" type="button">
